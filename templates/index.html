@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Art Canvas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Pixel Art Canvas 100x100</h1>
+        
+        <div class="controls">
+            <div class="palette">
+                {% for color in colors %}
+                <div class="color" data-color="{{ color }}" style="background-color: {{ color }}"></div>
+                {% endfor %}
+            </div>
+            
+            <div class="zoom-controls">
+                <button id="zoom-in">+</button>
+                <button id="zoom-out">-</button>
+                <span id="zoom-level">1x</span>
+            </div>
+            
+            <div class="selected-color">
+                Цвет: <span id="selected-color" style="background-color: #000000"></span>
+            </div>
+        </div>
+        
+        <div class="canvas-container">
+            <div class="canvas" id="canvas"></div>
+        </div>
+        
+        <div class="info">
+            <p>Холст обновляется автоматически каждые 10 секунд</p>
+            <p>Всего пикселей: <span id="pixel-count">0</span></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
